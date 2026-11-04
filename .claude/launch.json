@@ -12,6 +12,12 @@
       "runtimeExecutable": "bun",
       "runtimeArgs": ["run", "site:dev"],
       "port": 4321
+    },
+    {
+      "name": "app-dev",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "dev", "--host"],
+      "port": 1420
     }
   ]
 }
