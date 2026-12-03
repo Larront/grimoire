@@ -29,6 +29,11 @@ class Proto {
     return Math.min(this.w, this.h) < 600;
   }
 
+  /** Finger or mouse. The parts size for this, not for the screen: a desktop
+   *  browser gets today's density, an iPad gets 44px targets and ⋯ in place of
+   *  hover. `?input=` overrides it, so the device frames can say which they are. */
+  touch = $state(typeof window === "undefined" ? true : window.matchMedia("(pointer: coarse)").matches);
+
   /** Simulated on-screen keyboard, for testing in a desktop browser. */
   simulateKeyboard = $state(true);
   editing = $state(false);

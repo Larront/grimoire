@@ -3,7 +3,8 @@
   // of an iPad on the network: an iframe exactly as many CSS pixels as the device
   // gives a web page, scaled down to fit this window. Sizes are Apple's published
   // points; the Safari and status-bar heights are approximate (iPadOS 18, compact
-  // tabs). Mouse stands in for touch: right-click is long-press.
+  // tabs). Mouse stands in for touch: right-click is long-press. The computers are
+  // the web edition in a desktop browser, and tell the prototype to size for a mouse.
   import { replaceState } from "$app/navigation";
   import { onMount, untrack } from "svelte";
   import { toast } from "svelte-sonner";
@@ -15,15 +16,21 @@
     return () => clearTimeout(t);
   });
 
-  type Device = { key: string; name: string; w: number; h: number; phone?: boolean };
+  // Computers are the web edition in a desktop browser: mouse, never rotated, and
+  // the OS's own bar (Windows taskbar, macOS menu bar) off the height as well.
+  type Kind = "tablet" | "phone" | "computer";
+  type Device = { key: string; name: string; w: number; h: number; kind: Kind; os?: number };
   const devices: Device[] = [
-    { key: "mini", name: "iPad mini", w: 744, h: 1133 },
-    { key: "ipad11", name: "iPad / iPad Air 11″", w: 820, h: 1180 },
-    { key: "pro11", name: "iPad Pro 11″", w: 834, h: 1210 },
-    { key: "air13", name: "iPad Air 13″", w: 1024, h: 1366 },
-    { key: "pro13", name: "iPad Pro 13″", w: 1032, h: 1376 },
-    { key: "iphone", name: "iPhone 16", w: 393, h: 852, phone: true },
-    { key: "se", name: "iPhone SE", w: 375, h: 667, phone: true },
+    { key: "mini", name: "iPad mini", w: 744, h: 1133, kind: "tablet" },
+    { key: "ipad11", name: "iPad / iPad Air 11″", w: 820, h: 1180, kind: "tablet" },
+    { key: "pro11", name: "iPad Pro 11″", w: 834, h: 1210, kind: "tablet" },
+    { key: "air13", name: "iPad Air 13″", w: 1024, h: 1366, kind: "tablet" },
+    { key: "pro13", name: "iPad Pro 13″", w: 1032, h: 1376, kind: "tablet" },
+    { key: "iphone", name: "iPhone 16", w: 393, h: 852, kind: "phone" },
+    { key: "se", name: "iPhone SE", w: 375, h: 667, kind: "phone" },
+    { key: "laptop", name: "Windows laptop", w: 1536, h: 864, kind: "computer", os: 48 },
+    { key: "mba", name: "MacBook Air 13″", w: 1470, h: 956, kind: "computer", os: 37 },
+    { key: "desktop", name: "Desktop 1080p", w: 1920, h: 1080, kind: "computer", os: 48 },
   ];
 
   // From location, not page.url: shallow replaceState leaves page.url behind.
@@ -58,11 +65,13 @@
     });
   });
 
-  /** What a page gets: the screen, less the status bar and (in Safari) its toolbar. */
+  /** What a page gets: the screen, less the status bar and the browser's toolbar. */
   function viewport(d: Device) {
+    if (d.kind === "computer") return { w: d.w, h: d.h - (d.os ?? 0) - (browserBar ? 85 : 0) };
+    const phone = d.kind === "phone";
     const [w, h] = landscape ? [d.h, d.w] : [d.w, d.h];
-    const status = d.phone ? (landscape ? 0 : 54) : 24;
-    const bar = browserBar ? (d.phone ? (landscape ? 44 : 90) : 50) : 0;
+    const status = phone ? (landscape ? 0 : 54) : 24;
+    const bar = browserBar ? (phone ? (landscape ? 44 : 90) : 50) : 0;
     return { w, h: h - status - bar };
   }
 
@@ -96,7 +105,7 @@
         <button class="px-3 py-1.5 {landscape ? 'bg-white/20' : 'hover:bg-white/10'}" onclick={() => (landscape = true)}>Landscape</button>
         <button class="px-3 py-1.5 {!landscape ? 'bg-white/20' : 'hover:bg-white/10'}" onclick={() => (landscape = false)}>Portrait</button>
       </div>
-      <label class="flex items-center gap-1.5"><input type="checkbox" bind:checked={browserBar} /> Safari toolbar</label>
+      <label class="flex items-center gap-1.5"><input type="checkbox" bind:checked={browserBar} /> Browser toolbar</label>
       <label class="flex items-center gap-1.5"><input type="checkbox" bind:checked={keyboard} /> Fake keyboard when typing</label>
       <button class="rounded-md border border-white/15 px-3 py-1.5 hover:bg-white/10" onclick={() => reloadKey++}>Reset all</button>
       <div class="flex flex-wrap gap-1.5">
@@ -112,17 +121,18 @@
     <div class="flex min-h-0 flex-1 items-start justify-center gap-8 overflow-auto p-4" bind:clientWidth={areaW} bind:clientHeight={areaH}>
       {#key reloadKey}
         {#each frames as f (f.d.key + variant + landscape + browserBar + keyboard)}
+          {@const computer = f.d.kind === "computer"}
           <figure class="shrink-0">
             <figcaption class="mb-2 text-white/60">
-              {f.d.name} · <span class="font-mono">{f.w}×{f.h}</span>
+              {f.d.name} · <span class="font-mono">{f.w}×{f.h}</span> · {computer ? "mouse" : "touch"}
             </figcaption>
             <div
-              class="overflow-hidden rounded-[18px] border-[6px] border-[#2a2a2a] bg-black"
+              class="overflow-hidden border-[6px] border-[#2a2a2a] bg-black {computer ? 'rounded-md' : 'rounded-[18px]'}"
               style="width:{f.w * scale + 12}px; height:{f.h * scale + 12}px"
             >
               <iframe
                 title={f.d.name}
-                src="/prototype/ipad?variant={variant}&frame=1&kb={keyboard ? 1 : 0}"
+                src="/prototype/ipad?variant={variant}&frame=1&kb={keyboard && !computer ? 1 : 0}&input={computer ? 'mouse' : 'touch'}"
                 style="width:{f.w}px; height:{f.h}px; transform: scale({scale}); transform-origin: 0 0; border: 0"
               ></iframe>
             </div>

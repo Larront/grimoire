@@ -24,6 +24,9 @@
 
   let expanded = $state<Record<string, boolean>>({ Characters: true });
 
+  // With a mouse, today's desktop density and the ⋯ back behind hover.
+  const height = $derived(proto.touch ? rowHeight : 32);
+
   function drop(e: Entry, target: Element | null) {
     if (!target) return;
     const folder = target.getAttribute("data-drop");
@@ -37,9 +40,10 @@
     {@const active = e.path === proto.left || e.path === proto.right}
     <li>
       <div
-        class="flex items-center gap-2 rounded-sm pr-1 text-[15px] text-foreground active:bg-hover-overlay
+        class="group flex items-center gap-2 rounded-sm pr-1 text-foreground active:bg-hover-overlay
+          {proto.touch ? 'text-[15px]' : 'text-[14px] hover:bg-hover-overlay'}
           {active ? 'bg-primary-subtle' : ''}"
-        style="height: {rowHeight}px; padding-left: {8 + depth * 16}px; touch-action: manipulation"
+        style="height: {height}px; padding-left: {8 + depth * 16}px; touch-action: manipulation"
         data-drop={e.kind === "folder" ? e.path : undefined}
         use:longpress={{
           onhold: (x, y) => proto.menuFor(e, x, y),
@@ -64,7 +68,8 @@
         </button>
         {#if trailing}
           <button
-            class="grid size-9 shrink-0 place-items-center rounded-sm text-foreground-muted active:bg-hover-overlay"
+            class="grid shrink-0 place-items-center rounded-sm text-foreground-muted active:bg-hover-overlay
+              {proto.touch ? 'size-9' : 'size-6 opacity-0 group-hover:opacity-100'}"
             aria-label="More for {e.name}"
             onclick={(ev) => {
               const r = (ev.currentTarget as HTMLElement).getBoundingClientRect();

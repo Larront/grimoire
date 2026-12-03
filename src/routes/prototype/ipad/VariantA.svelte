@@ -7,7 +7,8 @@
   // sidebar (a sheet below 1024px), tab bar, split panes, Details Pane as a docked
   // rail. Touch changes only the parts: 44px rows, an always-visible ⋯ wherever
   // hover used to reveal controls, long-press for the right-click menu, and the
-  // mini player kept in the sidebar's footer.
+  // mini player kept in the sidebar's footer. With a mouse (`proto.touch` off) it
+  // is today's density, so a desktop browser looks like the desktop app.
   import { Columns2, FileText, PanelLeft, PanelRight, Plus, Search, Settings, X, Pause, Play, Square } from "@lucide/svelte";
   import Content from "./Content.svelte";
   import DetailsBody from "./DetailsBody.svelte";
@@ -76,21 +77,24 @@
 
   <main class="flex min-w-0 flex-1 flex-col">
     <!-- Tab bar. On desktop a tab's close button shows on hover; here every tab shows it. -->
-    <div class="flex h-12 shrink-0 items-center border-b border-background-border">
+    <div class="flex shrink-0 items-center border-b border-background-border {proto.touch ? 'h-12' : 'h-10'}">
       <button class="grid size-12 place-items-center" aria-label="Toggle sidebar" onclick={() => (sidebar = !sidebar)}>
         <PanelLeft size={20} />
       </button>
       <div class="flex min-w-0 flex-1 overflow-x-auto">
         {#each tabs as t}
           <div
-            class="flex h-12 max-w-56 shrink-0 items-center gap-1 border-b-2 pl-3 text-[14px]
+            class="group flex max-w-56 shrink-0 items-center gap-1 border-b-2 pl-3 text-[14px]
+              {proto.touch ? 'h-12' : 'h-10'}
               {proto.left === t ? 'border-primary text-foreground' : 'border-transparent text-foreground-muted'}"
           >
             <button class="flex min-w-0 items-center gap-2" onclick={() => proto.open(t, "left")}>
               <FileText size={16} class="shrink-0" /><span class="truncate">{titleOf(t)}</span>
             </button>
             <button
-              class="grid size-9 place-items-center"
+              class="grid place-items-center {proto.touch
+                ? 'size-9'
+                : `size-6 ${proto.left === t ? '' : 'opacity-0 group-hover:opacity-100'}`}"
               aria-label="Close tab"
               onclick={() => {
                 tabs = tabs.filter((x) => x !== t);

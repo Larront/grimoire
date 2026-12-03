@@ -24,6 +24,8 @@
   // Inside the device frames (./devices) the frame page owns the controls.
   const framed = page.url.searchParams.get("frame") === "1";
   if (page.url.searchParams.get("kb") === "0") proto.simulateKeyboard = false;
+  const input = page.url.searchParams.get("input");
+  if (input) proto.touch = input === "touch";
   let w = $state(0);
   let h = $state(0);
 </script>
