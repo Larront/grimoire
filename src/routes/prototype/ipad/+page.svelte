@@ -21,6 +21,9 @@
   });
 
   const variant = $derived(page.url.searchParams.get("variant") ?? "A");
+  // Inside the device frames (./devices) the frame page owns the controls.
+  const framed = page.url.searchParams.get("frame") === "1";
+  if (page.url.searchParams.get("kb") === "0") proto.simulateKeyboard = false;
   let w = $state(0);
   let h = $state(0);
 </script>
@@ -32,6 +35,7 @@
     {#if variant === "B"}<VariantB />{:else if variant === "C"}<VariantC />{:else}<VariantA />{/if}
   </div>
   <Overlays />
+  {#if !framed}
   <PrototypeSwitcher
     variants={[
       { key: "A", name: nameA },
@@ -47,4 +51,5 @@
       </label>
     {/snippet}
   </PrototypeSwitcher>
+  {/if}
 {/if}
