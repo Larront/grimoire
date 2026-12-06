@@ -115,7 +115,7 @@ _Avoid_: "offline ledger" (it is about where the ledger lives, not the network),
 
 ### Cloud Ledger
 
-A [[Ledger]] kept on the Grimoire server and reached by signing in, from the browser or from the desktop app — the same ledger from any device, private to the one GM whose account holds it. Usable only while online; there is no offline copy. Edits made on one device appear on the others, and two devices changing the same note meet the way an outside edit does today. A [[Local Ledger]] can be **copied** to the cloud and a Cloud Ledger copied down to a folder; either copy is independent from then on, and the original is never touched. Signing in is needed for Cloud Ledgers and nothing else.
+A [[Ledger]] kept on the Grimoire server and reached by signing in, from the browser or from the desktop app — the same ledger from any device, private to the one GM whose account holds it. Usable only while online; there is no offline copy. Edits made on one device appear on the others, and two devices changing the same note meet the way an outside edit does today. A [[Local Ledger]] can be **copied** to the cloud and a Cloud Ledger copied down to a folder; either copy is independent from then on, and the original is never touched. It holds exactly what a Local Ledger holds, kept the same way, so a copy in either direction loses nothing. No single file in it may be larger than 100 MB. Its notes are not encrypted from the server's owner. Signing in is needed for Cloud Ledgers and nothing else.
 _Avoid_: "online ledger", "synced ledger" (nothing syncs between a Local Ledger and its cloud copy), "shared ledger" (it belongs to one GM).
 
 ### Scene
