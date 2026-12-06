@@ -46,8 +46,9 @@ functions that take an `OpenLedger` rather than Tauri state.
    the Ledger Event Contract's names and payloads.
 5. **Desktop reaches a Cloud Ledger from its webview, directly**, over that same
    transport. Its Rust side stays about Local Ledgers and the device. These stay on the
-   computer: the recent list (Cloud entries recorded by id), app prefs, statblock
-   presets, open tabs (keyed by ledger id), window state and logs.
+   computer: the recent list (Cloud entries recorded by id), app prefs, open tabs
+   (keyed by ledger id), window state and logs. (Statblock presets were listed here too;
+   ADR-0025 moved them into the ledger.)
 6. **Media by signed link.** For a Cloud Ledger, the commands that return a media path
    (`get_audio/image/pdf_absolute_path`) return a short-lived link signed for one ledger
    and one file instead. The server serves it with Range support. The map image uses the
