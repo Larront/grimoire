@@ -118,6 +118,26 @@ _Avoid_: "offline ledger" (it is about where the ledger lives, not the network),
 A [[Ledger]] kept on the Grimoire server and reached by signing in, from the browser or from the desktop app — the same ledger from any device, private to the one GM whose account holds it. Usable only while online; there is no offline copy. Edits made on one device appear on the others, and two devices changing the same note meet the way an outside edit does today. A [[Local Ledger]] can be **copied** to the cloud and a Cloud Ledger copied down to a folder; either copy is independent from then on, and the original is never touched. It holds exactly what a Local Ledger holds, kept the same way, so a copy in either direction loses nothing. No single file in it may be larger than 100 MB. Its notes are not encrypted from the server's owner. Signing in is needed for Cloud Ledgers and nothing else.
 _Avoid_: "online ledger", "synced ledger" (nothing syncs between a Local Ledger and its cloud copy), "shared ledger" (it belongs to one GM).
 
+### Account
+
+A GM's place on the Grimoire server: an email address, the [[Cloud Ledger]]s it holds, and a **storage cap** on their total size. It exists only because of an [[Invite]] — there is no sign-up — and it has no password, name or profile. One account is the **owner's**: it is made by the server itself, has no cap, and alone sees the [[Admin Page]]. A GM who never uses Cloud Ledgers never has one.
+_Avoid_: "user" (in copy), "profile", "subscription", "login" (as a noun).
+
+### Invite
+
+The owner's offer of an [[Account]] to one email address, sent by email and also copyable as a link. It works once and lasts seven days. Accepting it is one page — who is inviting, the note that the server's owner can read what is stored, and **Accept** — and leaves the friend signed in.
+_Avoid_: "sign-up", "registration", "referral".
+
+### Sign-in Code
+
+The six-digit code emailed to a GM each time they sign in, typed into the page or form they are already on, in the browser or the desktop app. The only way to sign in. A sign-in then lasts on that device until the GM signs out, signs out their other devices from elsewhere, or leaves it unused for 90 days.
+_Avoid_: "password", "magic link" (nothing is clicked), "OTP" (in copy).
+
+### Admin Page
+
+The owner's page in the web edition: every [[Account]] with its ledger count, storage used against its cap, and when it was last seen; pending [[Invite]]s; and the owner's actions — invite, change a cap or an email, sign an account out everywhere, remove an account (its ledgers kept 30 days, restorable, then deleted). It never shows a ledger's name or contents.
+_Avoid_: "dashboard", "control panel", "settings" (Settings is the GM's own).
+
 ### Scene
 
 A named container of audio slots used during tabletop sessions. Scenes have a visual identity (thumbnail), a favorite flag, and an ordered list of slots. They are the primary unit of audio scene-setting during live play. Referenced from a note by a ` ```scene ` fence carrying the scene's **id** (the truth) and its **name** (a legible copy the DB owns, kept fresh by rewriting notes on rename — a second _caller_ of the note-rename rewrite path, never a second writer) — the one [[Note Block]] that references something with no ledger path, and therefore ADR-0016's documented exception whether written as a fence or as the legacy `<scene-block>` HTML the fence replaced. The fence makes the reference **legible, not legal**. Collapse of its mixer is view state and never reaches the file; the legacy tag has **no reader**, so one hand-pasted into an up-to-date vault is dropped rather than silently repaired.
