@@ -66,8 +66,10 @@ silently drops content it doesn't recognise and autosaves the loss.
 8. **The migration backup is downloadable.** On a Cloud Ledger, ADR-0017's backup and
    report stay in the ledger's `.grimoire/` on the server. The "migration done" message
    offers **Download the backup (.zip)** with the original copies and the report. The same
-   link stays in Settings → This ledger until the next migration replaces the backup. It
-   counts toward the storage cap like the rest of the ledger.
+   link stays in Settings → Ledger Management until the next migration replaces the
+   backup, beside **Delete the backup**. It counts toward the storage cap like the rest
+   of the ledger, but is never refused for lack of room, so a GM can always open their
+   ledger (_What a GM sees as their Cloud Ledgers near and reach the storage cap_, #261).
 9. **Browser caching:** the page is served "always revalidate", and its hashed code files
    are cached forever. The Compatibility Stamp catches any tab that is still stale.
 10. **No preview server.** The owner tests `next` against a server container on their own

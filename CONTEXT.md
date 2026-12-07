@@ -130,7 +130,7 @@ _Avoid_: "version" (two different versions can share a stamp), "API version", "p
 
 ### Account
 
-A GM's place on the Grimoire server: an email address, the [[Cloud Ledger]]s it holds, and a **storage cap** on their total size. It exists only because of an [[Invite]] — there is no sign-up — and it has no password, name or profile. It holds **no settings**: screen settings and open tabs stay with each device, and everything else a GM sets belongs to a ledger (ADR-0025). One account is the **owner's**: it is made by the server itself, has no cap, and alone sees the [[Admin Page]]. A GM who never uses Cloud Ledgers never has one.
+A GM's place on the Grimoire server: an email address, the [[Cloud Ledger]]s it holds, and a **storage cap** on their total size. A **full** account still saves everything that is only writing — typing, notes, Quick Notes, pins, Scene settings, tags — and refuses only what adds files: uploads, copying a ledger up, a new Cloud Ledger. Space the server takes for itself (a migration's backup, the search index) is never refused. It exists only because of an [[Invite]] — there is no sign-up — and it has no password, name or profile. It holds **no settings**: screen settings and open tabs stay with each device, and everything else a GM sets belongs to a ledger (ADR-0025). One account is the **owner's**: it is made by the server itself, has no cap, and alone sees the [[Admin Page]]. A GM who never uses Cloud Ledgers never has one.
 _Avoid_: "user" (in copy), "profile", "subscription", "login" (as a noun).
 
 ### Invite
@@ -147,6 +147,11 @@ _Avoid_: "password", "magic link" (nothing is clicked), "OTP" (in copy).
 
 The owner's page in the web edition: every [[Account]] with its ledger count, storage used against its cap, and when it was last seen; pending [[Invite]]s; and the owner's actions — invite, change a cap or an email, sign an account out everywhere, remove an account (its ledgers kept 30 days, restorable, then deleted). It never shows a ledger's name or contents.
 _Avoid_: "dashboard", "control panel", "settings" (Settings is the GM's own).
+
+### Ledger Management
+
+The section of the GM's Settings that lists every [[Ledger]] they have — on desktop, the [[Local Ledger]]s the app knows, and when signed in, the [[Account]]'s [[Cloud Ledger]]s under how much of the storage cap is used — each opening into what takes its space (notes, images, audio, PDFs, a migration's backup, search and database). The one place to manage ledgers; what it holds besides storage, and what becomes of the Splash's list and **Cloud ledgers…**, is still being decided (issue #268).
+_Avoid_: "storage", "quota", "file manager".
 
 ### Scene
 
