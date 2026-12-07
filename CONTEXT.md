@@ -128,6 +128,11 @@ _Avoid_: "offline mode" (a Cloud Ledger has none — this is typing kept safe, n
 Where a [[Cloud Ledger]]'s deleted notes, folders, PDFs and media files go — its Recycle Bin, one per ledger, kept on the server. Each item stays 30 days, then is gone for good; the GM can restore it, delete it now, or empty the lot from [[Ledger Management]], on any device. A deleted Cloud Ledger is kept the same 30 days, listed as a **deleted ledger**. Neither counts toward the storage cap, and bringing one back counts as adding files. A [[Local Ledger]] has none: its deletions go to the computer's own Recycle Bin. Maps, Scenes, pins and Quick Notes never come here, in either kind of ledger; they keep their Undo toast.
 _Avoid_: "trash", "Recycle Bin" (that is the computer's), "archive".
 
+### Unused File
+
+An image, audio file or picture in a [[Ledger]]'s hidden media folder that nothing uses any more: no note, map, [[Scene]], [[Scene Thumbnail]] or [[Infobox]] points at it, counting what sits in [[Recently Deleted]]. It's left behind when an image is removed from a note or a track from a Scene, since the same file can be used in several places. After 30 days unused it is cleared on its own, never shown to the GM: on a [[Cloud Ledger]] it's gone for good, and on a [[Local Ledger]] it goes to the computer's Recycle Bin. Until then it counts toward the [[Account]]'s storage cap. Anything using it again restarts the 30 days (ADR-0026). A PDF is never an Unused File: it's a visible file in the Files tree, deleted only by the GM.
+_Avoid_: "orphan" (that is a note nothing links to — [[Orphan Note]]), "unused media" in GM-facing copy (GMs never see this).
+
 ### Compatibility Stamp
 
 What decides whether a copy of the app and the Grimoire server can work together on a [[Cloud Ledger]]. It changes only when a release changes what the two say to each other or how notes are written, so most releases keep it. When the stamps differ, the older side has to update first: a desktop app is asked to update, a browser tab reloads, and a desktop app newer than the server waits for the server. Local Ledgers never check it.
