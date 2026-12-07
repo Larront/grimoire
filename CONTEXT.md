@@ -123,6 +123,11 @@ _Avoid_: "online ledger", "synced ledger" (nothing syncs between a Local Ledger 
 Text typed into an open note or the [[Quick Notes Dialog]] while the server holding a [[Cloud Ledger]] can't be reached. The device keeps it, surviving a reload of the page, and saves it when the server is back; a note changed elsewhere in the meantime meets the [[Conflict Banner]]. Leaving the page warns while any is held. Being signed out of that device deletes it, unsaved. The only edit an outage does not refuse.
 _Avoid_: "offline mode" (a Cloud Ledger has none — this is typing kept safe, not the ledger working offline), "draft" (a note has no draft state), "queue" (nothing but typing waits).
 
+### Recently Deleted
+
+Where a [[Cloud Ledger]]'s deleted notes, folders, PDFs and media files go — its Recycle Bin, one per ledger, kept on the server. Each item stays 30 days, then is gone for good; the GM can restore it, delete it now, or empty the lot from [[Ledger Management]], on any device. A deleted Cloud Ledger is kept the same 30 days, listed as a **deleted ledger**. Neither counts toward the storage cap, and bringing one back counts as adding files. A [[Local Ledger]] has none: its deletions go to the computer's own Recycle Bin. Maps, Scenes, pins and Quick Notes never come here, in either kind of ledger; they keep their Undo toast.
+_Avoid_: "trash", "Recycle Bin" (that is the computer's), "archive".
+
 ### Compatibility Stamp
 
 What decides whether a copy of the app and the Grimoire server can work together on a [[Cloud Ledger]]. It changes only when a release changes what the two say to each other or how notes are written, so most releases keep it. When the stamps differ, the older side has to update first: a desktop app is asked to update, a browser tab reloads, and a desktop app newer than the server waits for the server. Local Ledgers never check it.
