@@ -158,6 +158,16 @@ _Avoid_: "dashboard", "control panel", "settings" (Settings is the GM's own).
 The section of the GM's Settings that lists every [[Ledger]] they have — on desktop, the [[Local Ledger]]s the app knows, and when signed in, the [[Account]]'s [[Cloud Ledger]]s under how much of the storage cap is used — each opening into what takes its space (notes, images, audio, PDFs, a migration's backup, search and database), with **Delete the backup**. Reached from Settings inside an open ledger. Each ledger carries the same actions menu as on the Splash — for a Local Ledger: open, rename, copy to the cloud, show in folder, remove from the list, delete; for a Cloud Ledger: open, rename, copy to a folder (or download as a zip in the browser), delete. The Splash lists the same ledgers, every Cloud Ledger on the account included, and needs no separate window for Cloud Ledgers.
 _Avoid_: "storage", "quota", "file manager".
 
+### Log
+
+A record of what the app did and what went wrong, written for fixing bugs. Each device keeps its own **device log**: desktop's is a file, a browser's sits in browser storage and is cleared when that browser is signed out. A GM saves theirs with **Download log** in Settings → About, in both editions, to attach to a bug report. The **server log** is the owner's. It records requests, errors, sign-ins, invites, migrations, copies and storage-cap refusals, and it also receives the errors and warnings a signed-in device sends from a [[Cloud Ledger]], unasked. A log may name notes and files, but never holds note contents, emails, [[Sign-in Code]]s, tokens, or the part of a folder path above a ledger. It identifies an [[Account]] by number, never by email.
+_Avoid_: "diagnostics", "telemetry", "crash report".
+
+### Request Id
+
+A short tag on every call a device makes to the server, written into both the device's [[Log]] and the server log. It ties one problem to both sides: the owner finds a GM's failure in the server log by searching for the id in that GM's log.
+_Avoid_: "trace id", "ticket number".
+
 ### Scene
 
 A named container of audio slots used during tabletop sessions. Scenes have a visual identity (thumbnail), a favorite flag, and an ordered list of slots. They are the primary unit of audio scene-setting during live play. Referenced from a note by a ` ```scene ` fence carrying the scene's **id** (the truth) and its **name** (a legible copy the DB owns, kept fresh by rewriting notes on rename — a second _caller_ of the note-rename rewrite path, never a second writer) — the one [[Note Block]] that references something with no ledger path, and therefore ADR-0016's documented exception whether written as a fence or as the legacy `<scene-block>` HTML the fence replaced. The fence makes the reference **legible, not legal**. Collapse of its mixer is view state and never reaches the file; the legacy tag has **no reader**, so one hand-pasted into an up-to-date vault is dropped rather than silently repaired.
