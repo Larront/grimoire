@@ -145,7 +145,7 @@ _Avoid_: "user" (in copy), "profile", "subscription", "login" (as a noun).
 
 ### Invite
 
-The owner's offer of an [[Account]] to one email address, sent by email and also copyable as a link. It works once and lasts seven days. Accepting it is one page — who is inviting, the note that the server's owner can read what is stored, and **Accept** — and leaves the friend signed in.
+The owner's offer of an [[Account]] to one email address, sent by email and also copyable as a link. It works once and lasts seven days. Accepting it is one page — who is inviting, a note that the server's owner can read what is stored, that Grimoire keeps no backups of its own and that everything runs on one server in the owner's house, and **Accept** — and leaves the friend signed in.
 _Avoid_: "sign-up", "registration", "referral".
 
 ### Sign-in Code
