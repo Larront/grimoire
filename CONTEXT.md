@@ -110,7 +110,7 @@ _Avoid_: "world" for the ledger, "vault" (Obsidian's word), "project".
 
 ### Local Ledger
 
-A [[Ledger]] kept as a folder on the GM's own computer — its notes as plain `.md` files with the `.grimoire/` folder beside them — and editable by other tools while Grimoire has it open. What every ledger was before the [[Cloud Ledger]] existed. Opened only by the desktop app. Needs no account.
+A [[Ledger]] kept as a folder on the GM's own computer — its notes as plain `.md` files with the `.grimoire/` folder beside them — and editable by other tools while Grimoire has it open. What every ledger was before the [[Cloud Ledger]] existed. Opened only by the desktop app. Needs no account. Its name is its folder's name: renaming it in Grimoire renames the folder, and deleting it sends the folder to the Recycle Bin.
 _Avoid_: "offline ledger" (it is about where the ledger lives, not the network), "desktop ledger" (desktop can open a Cloud Ledger too).
 
 ### Cloud Ledger
@@ -150,7 +150,7 @@ _Avoid_: "dashboard", "control panel", "settings" (Settings is the GM's own).
 
 ### Ledger Management
 
-The section of the GM's Settings that lists every [[Ledger]] they have — on desktop, the [[Local Ledger]]s the app knows, and when signed in, the [[Account]]'s [[Cloud Ledger]]s under how much of the storage cap is used — each opening into what takes its space (notes, images, audio, PDFs, a migration's backup, search and database). The one place to manage ledgers; what it holds besides storage, and what becomes of the Splash's list and **Cloud ledgers…**, is still being decided (issue #268).
+The section of the GM's Settings that lists every [[Ledger]] they have — on desktop, the [[Local Ledger]]s the app knows, and when signed in, the [[Account]]'s [[Cloud Ledger]]s under how much of the storage cap is used — each opening into what takes its space (notes, images, audio, PDFs, a migration's backup, search and database), with **Delete the backup**. Reached from Settings inside an open ledger. Each ledger carries the same actions menu as on the Splash — for a Local Ledger: open, rename, copy to the cloud, show in folder, remove from the list, delete; for a Cloud Ledger: open, rename, copy to a folder (or download as a zip in the browser), delete. The Splash lists the same ledgers, every Cloud Ledger on the account included, and needs no separate window for Cloud Ledgers.
 _Avoid_: "storage", "quota", "file manager".
 
 ### Scene
